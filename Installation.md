@@ -1,5 +1,20 @@
 # Installation
 
+## Client requirements
+
+A prebuilt Crest Player executable requires the following on the client computer:
+
+- `yt-dlp` on `PATH` for YouTube search, stream resolution, downloads, captions,
+  and autoplay recommendations;
+- FFmpeg on `PATH`, including both `ffmpeg` and `ffplay`;
+- a terminal with ANSI color, Unicode, and true-color support;
+- internet access for YouTube streaming and online lyrics; and
+- write access to the current user's configuration and Music directories.
+
+Rust, Cargo, Git, and platform compiler tools are required only to build from
+source. Previously downloaded songs can play without internet access, although
+online lyrics and uncached video may be unavailable.
+
 ## Arch Linux
 
 Install runtime and build dependencies:
@@ -17,6 +32,23 @@ For an optional system-wide installation:
 ```sh
 sudo install -Dm755 target/release/crest-player /usr/local/bin/crest-player
 ```
+
+## Linux application launcher
+
+After building—or after placing a prebuilt executable in its permanent
+location—install the per-user launcher without `sudo`:
+
+```sh
+./target/release/crest-player --install-desktop
+```
+
+This creates a launcher, desktop entry, and icon under `~/.local`. It gives
+Crest Player its own application-menu entry and icon, but the Ratatui interface
+still runs inside a terminal window; Crest Player is not currently a native GUI.
+
+The launcher stores the executable's absolute path. If the executable is moved
+or deleted, run `--install-desktop` again from its new permanent location. If the
+menu entry does not appear immediately, log out and back in once.
 
 The repository includes an Arch `crest-player-git` PKGBUILD under `packaging/arch/crest-player-git`. It builds from the latest Git revision with a locked Cargo dependency graph. AUR publication may not yet be available.
 

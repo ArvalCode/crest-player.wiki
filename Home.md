@@ -28,6 +28,12 @@ Crest Player is a Rust terminal music player that searches YouTube, progressivel
 
 ## Requirements
 
-Crest Player requires `yt-dlp` and FFmpeg, including `ffplay`. A GPU-accelerated terminal such as Kitty is recommended for the smoothest high-detail output.
+Crest Player requires `yt-dlp` and FFmpeg, including `ffplay`, on `PATH`. It also
+needs a color-and-Unicode-capable terminal, network access for streaming and
+online lyrics, and write access to the user's configuration and Music
+directories. Rust and Cargo are needed only when building from source. A
+GPU-accelerated terminal such as Kitty is recommended for the smoothest
+high-detail output. See [[Installation]] for platform instructions and desktop
+launcher setup.
 
 The project is licensed under the MIT License. Source: [ArvalCode/crest-player](https://github.com/ArvalCode/crest-player).

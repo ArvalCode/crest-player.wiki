@@ -28,6 +28,20 @@ LRCLIB is tried first, followed by YouTube captions. Some tracks have neither sy
 
 Update `yt-dlp`, verify network connectivity, then retry. YouTube changes can temporarily break older `yt-dlp` releases.
 
+## A song pauses and shows `Reconnecting audio...`
+
+The audio stream ended before the duration reported by YouTube. Leave Crest
+Player running: it retries the same track from its last known position and does
+not consume the next queue entry. Check the network connection and update
+`yt-dlp` if reconnection repeatedly fails.
+
+## The Linux application launcher no longer opens Crest Player
+
+The per-user launcher records the executable's absolute path. If the binary was
+moved, rebuilt elsewhere, or deleted, run `crest-player --install-desktop` from
+its new permanent location. The launcher intentionally opens a terminal because
+the current interface is terminal-native.
+
 ## Download Queue disappeared
 
 This is expected when the final active job completes. Each completed item is removed automatically, and the entire panel is hidden when the queue is empty.

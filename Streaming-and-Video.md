@@ -4,6 +4,14 @@
 
 For streamed tracks, Crest Player asks `yt-dlp` for the best audio URL and passes it to `ffplay`. Playback can begin progressively; the application does not first create a complete temporary MP3. Permanent downloads are separate and are started with `Ctrl+L`.
 
+The resolved stream also includes YouTube's reported track duration. If
+`ffplay` exits before playback reaches that duration—even when it returns a
+successful exit code—Crest Player treats the exit as an interruption. It shows
+**Reconnecting audio...** and resumes the same song from its last known position
+instead of advancing the queue. A short pause may be audible while it retries.
+The next queued song starts only after the current track reaches its expected
+end.
+
 ## Bounded video pipeline
 
 Video decoding begins with audio playback, before the Ambient view is visible. A background FFmpeg worker:
