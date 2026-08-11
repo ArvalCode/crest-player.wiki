@@ -1,0 +1,31 @@
+# Settings and Data
+
+Settings include lyrics, live synchronization, Japanese pronunciation/romaji, video presentation, render mode, color precision, frame rate, hardware acceleration, autoplay, Home wallpaper reset, active-download cancellation, and deletion of app-tracked media.
+
+## Linux locations
+
+| Data | Typical location |
+| --- | --- |
+| Settings | `~/.config/crest-player/settings.json` |
+| Home wallpaper | `~/.config/crest-player/home-wallpaper.rgb` |
+| Downloaded MP3 files | The current user's Music directory |
+| Video caches | Beside each MP3, with the `.crestvid` extension |
+| Library index | `ytmusic_library.csv` in the Music directory |
+
+`XDG_CONFIG_HOME` and the operating system's standard audio directory can change these locations.
+
+## Windows locations
+
+| Data | Typical location |
+| --- | --- |
+| Settings | `%APPDATA%\crest-player\settings.json` |
+| Home wallpaper | `%APPDATA%\crest-player\home-wallpaper.rgb` |
+| Downloads and library index | The current user's Music directory |
+
+## Safe deletion behavior
+
+Deleting one library entry removes its MP3 and same-name `.crestvid` cache. **Delete All Songs/Videos** only targets paths explicitly recorded in Crest Player's library index; it does not scan and erase unrelated music files. Review the selected action before confirming because media-file deletion is permanent.
+
+## Network access
+
+Crest Player uses YouTube/`yt-dlp` for search and media resolution, LRCLIB for lyrics, and YouTube captions as a lyrics fallback. Downloaded caches can provide embedded lyrics without another lyrics request.
