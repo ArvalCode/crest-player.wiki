@@ -4,6 +4,7 @@
 - [[Installation]]
 - [[Using Crest Player]]
 - [[Settings and Data]]
+- [[Security]]
 - [[Streaming and Video]]
 - [[Crestvid Format]]
 - [[Performance]]

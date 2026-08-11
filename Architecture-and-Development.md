@@ -17,6 +17,7 @@ Crest Player is a Rust terminal application built with Ratatui and Crossterm. FF
 | `src/recommendations.rs` | Background YouTube Mix recommendations |
 | `src/download_queue_ui.rs` | Temporary active-download panel |
 | `src/wallpaper.rs` | Persisted Home wallpaper capture |
+| `src/security.rs` | Input sanitization, validation, bounded reads, safe tool resolution |
 
 ## Concurrency model
 
@@ -38,3 +39,8 @@ Runtime integration checks also require current `yt-dlp`, FFmpeg, and a real ter
 Arch packaging files live in `packaging/arch/crest-player-git`. Generated `target` contents are ignored and must never be committed. Package builds use the checked-in lockfile and run release tests before installation.
 
 Contributions should avoid blocking the input/render loop, keep buffers bounded, preserve audio-clock authority, and add tests for pure parsing/state behavior where practical.
+
+See [[Security]] before changing subprocess execution, remote parsing, filename
+construction, cache limits, library persistence, or deletion behavior. New
+untrusted-data paths should preserve structured process arguments, terminal-text
+sanitization, explicit resource limits, and filesystem containment.

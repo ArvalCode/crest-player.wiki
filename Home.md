@@ -20,6 +20,7 @@ Crest Player is a Rust terminal music player that searches YouTube, progressivel
 - [[Installation]] — dependencies, builds, and platform notes
 - [[Using Crest Player]] — modes, controls, queues, and downloads
 - [[Settings and Data]] — settings, storage, deletion, and privacy
+- [[Security]] — threat model, input defenses, resource limits, and boundaries
 - [[Streaming and Video]] — progressive playback and terminal rendering
 - [[Crestvid Format]] — cache design, compression, lyrics, and compatibility
 - [[Performance]] — optimization design and measured CPU usage
