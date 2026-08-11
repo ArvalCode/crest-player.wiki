@@ -42,6 +42,25 @@ Player. When package metadata is unavailable on a platform, the command marks
 runtime-package storage as unavailable rather than presenting the executable as
 the complete application size.
 
+Example from the Arch benchmark system:
+
+```text
+Crest Player storage
+
+Application executable: 24.03 MiB
+Shared runtime packages: 856.81 MiB across 207 package(s)
+Application + runtime:  880.84 MiB
+Downloaded music:      16.84 MiB across 6 file(s)
+Downloaded video:      81.33 MiB across 6 file(s)
+Music + video total:   98.17 MiB
+Overall total:         979.00 MiB
+```
+
+The complete runtime environment on that system is approximately 881 MiB before
+downloaded media, despite the Crest Player executable itself being about 24 MiB.
+Exact totals vary with the platform, package versions, FFmpeg feature set, and
+dependencies already installed for other software.
+
 ## Network access
 
 Crest Player uses YouTube/`yt-dlp` for search and media resolution, LRCLIB for lyrics, and YouTube captions as a lyrics fallback. Downloaded caches can provide embedded lyrics without another lyrics request.
