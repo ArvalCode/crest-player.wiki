@@ -26,6 +26,22 @@ Settings include lyrics, live synchronization, Japanese pronunciation/romaji, vi
 
 Deleting one library entry removes its MP3 and same-name `.crestvid` cache. **Delete All Songs/Videos** only targets paths explicitly recorded in Crest Player's library index; it does not scan and erase unrelated music files. Review the selected action before confirming because media-file deletion is permanent.
 
+## Storage calculation
+
+Run `crest-player --storage` to show the executable, shared runtime packages,
+downloaded music, video caches, and combined total. On Arch Linux, the command
+reads the installed package database and follows the deduplicated recursive
+dependency graph for FFmpeg, `ffplay`, `yt-dlp`, and Crest Player's native shared
+libraries. The application-and-runtime subtotal is included in the overall
+total.
+
+Runtime packages are shared system components and may already support other
+applications. The reported package closure represents the complete installed
+environment footprint, not necessarily space installed exclusively for Crest
+Player. When package metadata is unavailable on a platform, the command marks
+runtime-package storage as unavailable rather than presenting the executable as
+the complete application size.
+
 ## Network access
 
 Crest Player uses YouTube/`yt-dlp` for search and media resolution, LRCLIB for lyrics, and YouTube captions as a lyrics fallback. Downloaded caches can provide embedded lyrics without another lyrics request.
